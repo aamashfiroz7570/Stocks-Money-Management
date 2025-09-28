@@ -1,0 +1,191 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background-color: rgb(117, 155, 155);
+  color: #333;
+}
+
+/* Navbar */
+header {
+  background: #222;
+  color: #fff;
+  padding: 1rem 0;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 90%;
+  margin: auto;
+  flex-wrap: wrap;
+}
+
+nav .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+nav ul li a:hover {
+  color: #ff6600;
+}
+
+/* Hero Section */
+#hero {
+  background-image: url(img1.jpeg);
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+#hero h1 span {
+  color: #ff6600;
+}
+#hero h2 span {
+  color: #ff6600;
+}
+.btn {
+  display: inline-block;
+  background: #ff6600;
+  color: #fff;
+  padding: 12px 24px;
+  margin-top: 15px;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #e65c00;
+  transform: scale(1.05);
+}
+
+/* Sections */
+#about,
+#stocks,
+#contact {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+/* Stocks Containers */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.container-1,
+.container-2 {
+  height: 200px;
+  width: 250px;
+  background-size: cover;
+  background-position: center;
+  border: 3px solid rgb(117, 155, 155);
+}
+
+.container-1 {
+  background-image: url(img2.jpg);
+}
+
+.container-2 {
+  background-image: url(img3.jpg);
+}
+
+.container-3 {
+  border: 3px solid rgb(117, 155, 155);
+  margin-top: 20px;
+  padding: 10px;
+}
+
+.three {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.btn-0,
+.btn-9 {
+  height: 40px;
+  width: 220px;
+  border-radius: 7px;
+  background-color: antiquewhite;
+  color: blueviolet;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-0:hover,
+.btn-9:hover {
+  background-color: blueviolet;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+  }
+
+  #hero {
+    height: auto;
+    padding: 60px 20px;
+  }
+
+  .container-1,
+  .container-2 {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .three {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  nav .logo {
+    font-size: 1.2rem;
+  }
+
+  .btn,
+  .btn-0,
+  .btn-9 {
+    width: 100%;
+    max-width: 280px;
+  }
+}

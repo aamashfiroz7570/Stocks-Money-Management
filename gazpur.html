@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rice & Wheat Manager (Quintal)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fa;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #007BFF;
+    }
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0 15px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #007BFF;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .data-section {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      background: #f9f9f9;
+    }
+    .item {
+      font-size: 18px;
+      margin: 8px 0;
+    }
+    .value {
+      font-weight: bold;
+      color: #28a745;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 15px; }
+      h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Rice & Wheat Manager (per Quintal)</h1>
+    
+    <form id="dataForm">
+      <label for="riceStock">Rice Stock (Quintal)</label>
+      <input type="number" id="riceStock" placeholder="Enter rice stock in quintals" required>
+      
+      <label for="ricePrice">Rice Price (₹ per Quintal)</label>
+      <input type="number" id="ricePrice" placeholder="Enter rice price per quintal" required>
+      
+      <label for="wheatStock">Wheat Stock (Quintal)</label>
+      <input type="number" id="wheatStock" placeholder="Enter wheat stock in quintals" required>
+      
+      <label for="wheatPrice">Wheat Price (₹ per Quintal)</label>
+      <input type="number" id="wheatPrice" placeholder="Enter wheat price per quintal" required>
+      
+      <button type="submit">Save / Update Data</button>
+    </form>
+
+    <div class="data-section">
+      <h2>Current Data</h2>
+      <div class="item">Rice Stock: <span id="displayRiceStock">0</span> Quintal</div>
+      <div class="item">Rice Price: <span id="displayRicePrice">0</span> ₹/Quintal</div>
+      <div class="item">Rice Value: <span class="value" id="displayRiceValue">0</span> ₹</div>
+      <hr>
+      <div class="item">Wheat Stock: <span id="displayWheatStock">0</span> Quintal</div>
+      <div class="item">Wheat Price: <span id="displayWheatPrice">0</span> ₹/Quintal</div>
+      <div class="item">Wheat Value: <span class="value" id="displayWheatValue">0</span> ₹</div>
+      <hr>
+      <div class="item"><strong>Total Value: <span class="value" id="displayTotalValue">0</span> ₹</strong></div>
+    </div>
+  </div>
+
+  <script>
+    const riceStockInput = document.getElementById('riceStock');
+    const ricePriceInput = document.getElementById('ricePrice');
+    const wheatStockInput = document.getElementById('wheatStock');
+    const wheatPriceInput = document.getElementById('wheatPrice');
+
+    const displayRiceStock = document.getElementById('displayRiceStock');
+    const displayRicePrice = document.getElementById('displayRicePrice');
+    const displayRiceValue = document.getElementById('displayRiceValue');
+    const displayWheatStock = document.getElementById('displayWheatStock');
+    const displayWheatPrice = document.getElementById('displayWheatPrice');
+    const displayWheatValue = document.getElementById('displayWheatValue');
+    const displayTotalValue = document.getElementById('displayTotalValue');
+
+    const form = document.getElementById('dataForm');
+
+    function loadData() {
+      const riceStock = localStorage.getItem('riceStockQuintal') || 0;
+      const ricePrice = localStorage.getItem('ricePriceQuintal') || 0;
+      const wheatStock = localStorage.getItem('wheatStockQuintal') || 0;
+      const wheatPrice = localStorage.getItem('wheatPriceQuintal') || 0;
+
+      riceStockInput.value = riceStock;
+      ricePriceInput.value = ricePrice;
+      wheatStockInput.value = wheatStock;
+      wheatPriceInput.value = wheatPrice;
+
+      updateDisplay(riceStock, ricePrice, wheatStock, wheatPrice);
+    }
+
+    function updateDisplay(riceStock, ricePrice, wheatStock, wheatPrice) {
+      const riceValue = riceStock * ricePrice;
+      const wheatValue = wheatStock * wheatPrice;
+      const totalValue = riceValue + wheatValue;
+
+      displayRiceStock.textContent = riceStock;
+      displayRicePrice.textContent = ricePrice;
+      displayRiceValue.textContent = riceValue.toLocaleString();
+
+      displayWheatStock.textContent = wheatStock;
+      displayWheatPrice.textContent = wheatPrice;
+      displayWheatValue.textContent = wheatValue.toLocaleString();
+
+      displayTotalValue.textContent = totalValue.toLocaleString();
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const riceStock = parseFloat(riceStockInput.value) || 0;
+      const ricePrice = parseFloat(ricePriceInput.value) || 0;
+      const wheatStock = parseFloat(wheatStockInput.value) || 0;
+      const wheatPrice = parseFloat(wheatPriceInput.value) || 0;
+
+      localStorage.setItem('riceStockQuintal', riceStock);
+      localStorage.setItem('ricePriceQuintal', ricePrice);
+      localStorage.setItem('wheatStockQuintal', wheatStock);
+      localStorage.setItem('wheatPriceQuintal', wheatPrice);
+
+      updateDisplay(riceStock, ricePrice, wheatStock, wheatPrice);
+
+      alert("Data saved successfully!");
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
